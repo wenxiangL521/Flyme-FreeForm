@@ -7,9 +7,6 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.WindowCompat
 import androidx.fragment.app.Fragment
-import androidx.navigation.findNavController
-import androidx.navigation.ui.AppBarConfiguration
-import androidx.navigation.ui.navigateUp
 import androidx.viewpager2.adapter.FragmentStateAdapter
 import com.sunshine.freeform.R
 import com.sunshine.freeform.databinding.ActivityMainBinding
@@ -17,7 +14,6 @@ import com.sunshine.freeform.utils.PreferenceHelper
 
 class MainActivity : AppCompatActivity() {
 
-    private lateinit var appBarConfiguration: AppBarConfiguration
     private lateinit var binding: ActivityMainBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -60,12 +56,6 @@ class MainActivity : AppCompatActivity() {
         }
 
         handleIntent(intent)
-    }
-
-    override fun onSupportNavigateUp(): Boolean {
-        val navController = findNavController(R.id.nav_host_fragment_content_main)
-        return navController.navigateUp(appBarConfiguration)
-                || super.onSupportNavigateUp()
     }
 
     override fun onNewIntent(intent: Intent) {

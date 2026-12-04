@@ -1,7 +1,9 @@
 package com.sunshine.freeform.ui.main
 
+import android.content.ActivityNotFoundException
 import android.content.Context
 import android.os.Bundle
+import android.widget.Toast
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
 import androidx.preference.SwitchPreference
@@ -23,9 +25,23 @@ class SettingFragment : PreferenceFragmentCompat(), Preference.OnPreferenceClick
             isChecked = PreferenceHelper.isSmartSidebarEnabled(requireContext(), false)
             onPreferenceChangeListener = this@SettingFragment
         }
+        findPreference<Preference>(KEY_SMART_SIDEBAR_SETTINGS)?.onPreferenceClickListener = this
     }
 
     override fun onPreferenceClick(preference: Preference): Boolean {
+        when (preference.key) {
+            KEY_SMART_SIDEBAR_SETTINGS -> {
+                try {
+                    startActivity(PreferenceHelper.createSmartSidebarSettingsIntent())
+                } catch (e: ActivityNotFoundException) {
+                    Toast.makeText(
+                        requireContext(),
+                        R.string.smart_sidebar_not_installed,
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
+            }
+        }
         return true
     }
 
@@ -47,5 +63,6 @@ class SettingFragment : PreferenceFragmentCompat(), Preference.OnPreferenceClick
 
     companion object {
         private const val KEY_SMART_SIDEBAR = "smart_sidebar"
+        private const val KEY_SMART_SIDEBAR_SETTINGS = "smart_sidebar_settings"
     }
 }

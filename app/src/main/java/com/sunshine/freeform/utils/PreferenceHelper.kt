@@ -20,6 +20,10 @@ object PreferenceHelper {
         PACKAGE_SMART_SIDEBAR,
         "org.avium.smartsidebar.AppPickerActivity"
     )
+    val COMPONENT_SIDEBAR_SETTINGS = ComponentName(
+        PACKAGE_SMART_SIDEBAR,
+        "org.avium.smartsidebar.SidebarSettingsActivity"
+    )
 
     fun getPopupViewMode(context: Context, default: Boolean = false): Boolean {
         val mode = getSystemProperty(POPUP_VIEW_MODE_PROPERTY, "")
@@ -58,6 +62,12 @@ object PreferenceHelper {
         return Intent().apply {
             component = COMPONENT_APP_PICKER
             putExtra("blacklist", blacklist)
+        }
+    }
+
+    fun createSmartSidebarSettingsIntent(): Intent {
+        return Intent().apply {
+            component = COMPONENT_SIDEBAR_SETTINGS
         }
     }
 

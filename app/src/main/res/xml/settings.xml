@@ -13,5 +13,12 @@
             app:persistent="false"
             app:iconSpaceReserved="false"/>
 
+        <Preference
+            android:key="smart_sidebar_settings"
+            android:title="@string/smart_sidebar_settings_title"
+            android:summary="@string/smart_sidebar_settings_summary"
+            app:persistent="false"
+            app:iconSpaceReserved="false"/>
+
     </PreferenceCategory>
 </PreferenceScreen>

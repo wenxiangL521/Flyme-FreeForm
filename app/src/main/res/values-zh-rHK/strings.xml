@@ -231,4 +231,6 @@
     <string name="smart_sidebar_title">智慧多窗</string>
     <string name="smart_sidebar_summary">從螢幕左側或右側邊緣向內滑動並停頓，開啟應用程式側邊欄</string>
     <string name="smart_sidebar_not_installed">未安裝智慧多窗側邊欄應用</string>
+    <string name="smart_sidebar_settings_title">側邊欄手勢與偏好設定</string>
+    <string name="smart_sidebar_settings_summary">調整觸發邊緣、滑動距離、停頓時間、橫向啟用與黑名單</string>
 </resources>

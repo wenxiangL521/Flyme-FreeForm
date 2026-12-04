@@ -234,4 +234,6 @@
     <string name="smart_sidebar_title">智慧多窗</string>
     <string name="smart_sidebar_summary">从屏幕左侧或右侧边缘向内滑动并停顿，打开应用侧边栏</string>
     <string name="smart_sidebar_not_installed">未安装智慧多窗侧边栏应用</string>
+    <string name="smart_sidebar_settings_title">侧边栏手势与偏好设置</string>
+    <string name="smart_sidebar_settings_summary">调整触发边缘、滑动距离、停顿时间、横屏启用与黑名单</string>
 </resources>
