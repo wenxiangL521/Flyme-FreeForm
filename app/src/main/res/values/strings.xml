@@ -175,4 +175,6 @@
     <string name="smart_sidebar_not_installed">Smart Sidebar app is not installed</string>
     <string name="smart_sidebar_settings_title">Sidebar gesture &amp; preferences</string>
     <string name="smart_sidebar_settings_summary">Configure trigger edge, swipe distance, hold delay, landscape mode, and blacklist</string>
+    <string name="smart_sidebar_apps_title">Manage sidebar apps</string>
+    <string name="smart_sidebar_apps_summary">Choose, remove and reorder apps shown in the side panel</string>
 </resources>

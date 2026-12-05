@@ -233,4 +233,6 @@
     <string name="smart_sidebar_not_installed">未安裝智慧多窗側邊欄應用</string>
     <string name="smart_sidebar_settings_title">側邊欄手勢與偏好設定</string>
     <string name="smart_sidebar_settings_summary">調整觸發邊緣、滑動距離、停頓時間、橫向啟用與黑名單</string>
+    <string name="smart_sidebar_apps_title">管理側邊欄應用</string>
+    <string name="smart_sidebar_apps_summary">新增、移除與排序側邊欄中顯示的應用程式</string>
 </resources>

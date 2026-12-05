@@ -6,8 +6,6 @@ import android.os.Bundle
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.WindowCompat
-import androidx.fragment.app.Fragment
-import androidx.viewpager2.adapter.FragmentStateAdapter
 import com.sunshine.freeform.R
 import com.sunshine.freeform.databinding.ActivityMainBinding
 import com.sunshine.freeform.utils.PreferenceHelper
@@ -24,35 +22,17 @@ class MainActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         setSupportActionBar(binding.toolbar)
-
-        binding.viewPager.apply {
-            adapter = object : FragmentStateAdapter(this@MainActivity) {
-                override fun getItemCount(): Int {
-                    return 1
-                }
-
-                override fun createFragment(position: Int): Fragment {
-                    return SettingFragment()
-                }
-            }
-            isUserInputEnabled = false
-            offscreenPageLimit = 1
+        supportActionBar?.setDisplayHomeAsUpEnabled(true)
+        binding.collapsingToolbar.title = getString(R.string.smart_sidebar_title)
+        binding.toolbar.setNavigationOnClickListener {
+            onBackPressedDispatcher.onBackPressed()
         }
-        binding.navView.apply {
-            selectedItemId = R.id.navigation_settings
-            setOnItemSelectedListener { item ->
-                when (item.itemId) {
-                    R.id.navigation_apps -> {
-                        launchSmartSidebarAppPicker()
-                        false
-                    }
 
-                    else -> {
-                        binding.viewPager.currentItem = 0
-                        true
-                    }
-                }
-            }
+        if (savedInstanceState == null) {
+            supportFragmentManager
+                .beginTransaction()
+                .replace(R.id.settings_container, SettingFragment())
+                .commit()
         }
 
         handleIntent(intent)
@@ -79,7 +59,6 @@ class MainActivity : AppCompatActivity() {
     }
 
     fun changeToSetting() {
-        binding.viewPager.currentItem = 0
-        binding.navView.selectedItemId = R.id.navigation_settings
+        // Settings are already displayed directly in the main container.
     }
 }

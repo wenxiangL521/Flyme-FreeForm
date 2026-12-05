@@ -29,7 +29,7 @@ class QuickStartTileService : TileService() {
         val intent = Intent(PreferenceHelper.ACTION_OPEN_SIDEBAR).apply {
             setPackage(PreferenceHelper.PACKAGE_SMART_SIDEBAR)
             putExtra("left", false)
-            addFlags(Intent.FLAG_RECEIVER_INCLUDE_BACKGROUND)
+            addFlags(FLAG_RECEIVER_INCLUDE_BACKGROUND)
         }
         sendBroadcast(intent)
         collapseStatusBar()
@@ -50,5 +50,9 @@ class QuickStartTileService : TileService() {
                 e.printStackTrace()
             }
         }
+    }
+
+    companion object {
+        private const val FLAG_RECEIVER_INCLUDE_BACKGROUND = 0x01000000
     }
 }
